@@ -1,4 +1,3 @@
-
 def recommend_actions(
     log_result: dict,
     quality_result: dict
@@ -8,15 +7,12 @@ def recommend_actions(
 
     recommendations = []
 
-    # Analyze pipeline failure
-
     root_cause = log_result["root_cause"]
 
     if root_cause == "Memory resource exhaustion":
         recommendations.append(
             "Optimize memory usage during data processing"
         )
-
         recommendations.append(
             "Review Spark partition sizes and executor memory"
         )
@@ -30,8 +26,6 @@ def recommend_actions(
         recommendations.append(
             "Verify database credentials and access permissions"
         )
-
-    # Analyze data quality issues
 
     issues = quality_result["issues"]
 
@@ -54,8 +48,6 @@ def recommend_actions(
         recommendations.append(
             "Investigate failed records before considering reprocessing"
         )
-
-    # Prepare output
 
     result = {
         "agent_name": "Remediation Agent",
